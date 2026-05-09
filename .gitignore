@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.venv/
+
+# Frontend build output
+ui/dist/
+app/static/
+
+# Deploy staging
+_deploy/
+
+# Node
+ui/node_modules/
+ui/.vite/
+
+# Editors
+.vscode/
+.idea/

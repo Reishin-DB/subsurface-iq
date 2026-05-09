@@ -1,0 +1,31 @@
+command:
+  - uvicorn
+  - main:app
+  - --host=0.0.0.0
+  - --port=8000
+
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    value: "87e069097741b56c"
+  - name: VS_ENDPOINT
+    value: "subsurface-advisor-vs-endpoint"
+  - name: VS_INDEX
+    value: "oil_pump_monitor_catalog.subsurface_iq.chunks_index"
+  - name: GENIE_SPACE_ID
+    value: "01f14b4b3502128eb4fb368ec537fe56"
+  - name: UC_CATALOG
+    value: "oil_pump_monitor_catalog"
+  - name: UC_SCHEMA
+    value: "subsurface_iq"
+
+resources:
+  - name: subsurface-warehouse
+    description: "SQL warehouse for data plane queries"
+    sql_warehouse:
+      id: 87e069097741b56c
+      permission: CAN_USE
+  - name: subsurface-genie
+    description: "Genie space data plane"
+    genie_space:
+      id: 01f14b4b3502128eb4fb368ec537fe56
+      permission: CAN_RUN
